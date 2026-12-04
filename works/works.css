@@ -1,0 +1,670 @@
+.back {
+    color: inherit;
+    text-decoration: none;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    transition: 0.2s;
+}
+
+.back:hover {
+    transform: translateX(-4px);
+    color: var(--accent);
+}
+
+.book-nav {
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.archive {
+    flex: 1;
+    padding: 12px 24px 20px;
+    background-image: radial-gradient(#011a4915 1px, transparent 1px);
+    background-size: 12px 12px;
+}
+
+.archive-heading {
+    max-width: 1080px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.archive-heading h1 {
+    font-size: clamp(38px, 6vw, 72px);
+    line-height: 1;
+    margin: 6px 0;
+    letter-spacing: -.07em;
+}
+
+.archive-heading h1 span {
+    color: var(--accent);
+}
+
+.archive-heading p,
+.archive-heading small {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.book {
+    position: relative;
+    max-width: 1080px;
+    margin: auto;
+    padding: 7px;
+    background: var(--navy);
+    border-radius: 5px;
+    box-shadow: 0 12px 28px #011a4920;
+    perspective: 1800px;
+}
+
+.spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    background: #fafaff;
+}
+
+.spread:after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #9ba5b9;
+    pointer-events: none;
+}
+
+.page {
+    min-width: 0;
+    padding: 22px 26px 16px;
+    background: #fafaff;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 430px;
+}
+
+.page.left {
+    background: linear-gradient(90deg, #fafaff 94%, #dce0ed);
+}
+
+.page.right {
+    background: linear-gradient(90deg, #dce0ed, #fafaff 6%);
+}
+
+.page-top,
+.page-number {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: #52617d;
+}
+
+.art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: clamp(180px, 28vw, 320px);
+    border: 1px solid #c5cddd;
+    background: #e8ecf6;
+    overflow: hidden;
+    padding: 0;
+}
+
+.art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    inset: 0;
+}
+
+.art:disabled {
+    cursor: default;
+}
+
+.art-placeholder {
+    font-size: 13px;
+    letter-spacing: .15em;
+}
+
+.work-info h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.work-info p {
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.work-meta {
+    color: #52617d;
+}
+
+.page-number {
+    margin-top: auto;
+    border-top: 1px solid #c5cddd;
+    padding-top: 10px;
+}
+
+.book-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin: 22px auto 0;
+}
+
+.book-controls button {
+    border: 1px solid var(--navy);
+    background: var(--paper);
+    padding: 12px 20px;
+}
+
+.book-controls button:hover:not(:disabled) {
+    background: var(--navy);
+    color: white;
+}
+
+.book-controls button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.book-hint {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: .15em;
+}
+
+.turn-layer {
+    position: absolute;
+    inset: 7px;
+    pointer-events: none;
+    perspective: 1800px;
+}
+
+.leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    transform-style: preserve-3d;
+    z-index: 2;
+}
+
+.leaf.forward {
+    left: 50%;
+    transform-origin: left center;
+}
+
+.leaf.backward {
+    left: 0;
+    transform-origin: right center;
+}
+
+.leaf .page {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.leaf .reverse {
+    transform: rotateY(180deg);
+}
+
+.leaf.forward {
+    animation: forward .75s ease-in-out forwards;
+}
+
+.leaf.backward {
+    animation: backward .75s ease-in-out forwards;
+}
+
+@keyframes forward {
+    to {
+        transform: rotateY(-180deg);
+    }
+}
+
+@keyframes backward {
+    to {
+        transform: rotateY(180deg);
+    }
+}
+
+dialog {
+    max-width: 92vw;
+    max-height: 90vh;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--navy);
+    padding: 38px 16px 12px;
+}
+
+dialog::backdrop {
+    background: #011a49bb;
+}
+
+dialog img {
+    display: block;
+    max-width: 85vw;
+    max-height: 72vh;
+    object-fit: contain;
+}
+
+#close-preview {
+    position: absolute;
+    right: 8px;
+    top: 5px;
+    border: 0;
+    background: none;
+    font-size: 24px;
+}
+
+#preview-title {
+    margin: 8px 0;
+}
+
+@media (max-width: 700px) {
+    .book-frame header {
+        grid-template-columns: 1fr auto 1fr;
+        gap: 5px;
+    }
+
+    .book-nav {
+        font-size: 10px;
+        padding: 7px;
+    }
+
+    .archive {
+        padding: 10px 10px 20px;
+    }
+
+    .archive-heading p {
+        font-size: 9px;
+    }
+
+    .spread {
+        grid-template-columns: 1fr;
+    }
+
+    .spread:after {
+        display: none;
+    }
+
+    .page {
+        min-height: 380px;
+        padding: 16px;
+    }
+
+    .page.right {
+        display: none;
+    }
+
+    .page.left {
+        background: #fafaff;
+    }
+
+    .art {
+        height: clamp(180px, 55vw, 320px);
+    }
+
+    .leaf {
+        width: 100%;
+    }
+
+    .leaf.forward,
+    .leaf.backward {
+        left: 0;
+    }
+
+    .book-controls {
+        gap: 12px;
+    }
+
+    .book-controls button {
+        padding: 12px;
+    }
+
+    .book-hint {
+        font-size: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .leaf.forward,
+    .leaf.backward {
+        animation-duration: .01s;
+    }
+}
+
+/* ========================================
+   表示形式の切り替え
+======================================== */
+
+.view-switch {
+    max-width: 1080px;
+    margin: 0 auto 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.view-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-right: 8px;
+}
+
+.view-switch button {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 10px 16px;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.view-switch button:hover,
+.view-switch button.active {
+    background: var(--navy);
+    color: white;
+}
+
+
+/* ========================================
+   作品一覧
+======================================== */
+
+#grid-view {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.gallery-heading small {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.gallery-heading h2 {
+    font-size: 30px;
+    letter-spacing: 0.08em;
+    margin: 6px 0 0;
+}
+
+#gallery-count {
+    font-size: 11px;
+}
+
+
+/* ========================================
+   カテゴリーボタン
+======================================== */
+
+.category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 20px 0;
+}
+
+.category-filter button {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 8px 12px;
+    font-size: 11px;
+    transition: 0.2s;
+}
+
+.category-filter button:hover,
+.category-filter button.active {
+    background: var(--navy);
+    color: white;
+}
+
+
+/* ========================================
+   作品一覧のグリッド
+======================================== */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gallery-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 3px 4px 0 #011a4910;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gallery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 4px 7px 0 #011a4920;
+}
+
+
+/* サブウィンドウ風のタイトルバー */
+
+.gallery-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+}
+
+.gallery-filename {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   作品画像
+======================================== */
+
+.gallery-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 15px;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: #e2e7f5;
+    overflow: hidden;
+}
+
+.gallery-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+.gallery-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* カーソルを合わせたとき */
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #011a4999;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.gallery-image:hover .gallery-overlay,
+.gallery-image:focus-visible .gallery-overlay {
+    opacity: 1;
+}
+
+
+/* ========================================
+   作品情報
+======================================== */
+
+.gallery-info {
+    padding: 16px;
+    flex: 1;
+}
+
+.gallery-number {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+.gallery-info h3 {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 8px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.gallery-meta {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #52617d;
+    margin: 0;
+}
+
+.gallery-hint {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 30px 0 10px;
+}
+
+
+/* ========================================
+   拡大表示の作品説明
+======================================== */
+
+#preview {
+    width: max-content;
+    max-width: 92vw;
+}
+
+#preview img {
+    max-width: 100%;
+    max-height: 60vh;
+    margin: auto;
+}
+
+#preview-title {
+    font-size: 18px;
+    margin-top: 16px;
+}
+
+#preview-meta {
+    font-size: 11px;
+    color: #52617d;
+}
+
+#preview-description {
+    max-width: 650px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   タブレット対応
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+}
+
+
+/* ========================================
+   スマホ対応
+======================================== */
+
+@media (max-width: 600px) {
+
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .view-switch {
+        justify-content: center;
+    }
+
+    .view-label {
+        display: none;
+    }
+
+    .view-switch button {
+        flex: 1;
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    .gallery-heading h2 {
+        font-size: 24px;
+    }
+
+    .gallery-info {
+        padding: 12px;
+    }
+
+    .category-filter button {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    .gallery-hint {
+        font-size: 9px;
+    }
+
+}

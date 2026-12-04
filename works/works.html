@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORKS | PORTFOLIO</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="./works.css">
+    <script src="./works.js" defer></script>
+</head>
+
+<body>
+
+    <div class="frame book-frame">
+
+        <header>
+            <a class="back" href="../index.html">← HOME</a>
+
+            <div class="book-nav">
+                WORKS
+            </div>
+        </header>
+
+        <main class="archive">
+
+            <div class="archive-heading">
+
+                <div>
+                    <small>02 / SELECTED WORKS</small>
+                    <h1>Works<span>.</span></h1>
+                </div>
+
+                <p>
+                    DESIGN COLLECTION<br>
+                    <span id="total-works"></span> / VOL. 01
+                </p>
+
+            </div>
+
+            <!-- 表示形式の切り替え -->
+            <div class="view-switch">
+
+                <span class="view-label">
+                    DISPLAY MODE /
+                </span>
+
+                <button id="book-view-btn" class="active" type="button" aria-pressed="true">
+                    ▤ BOOK VIEW
+                </button>
+
+                <button id="grid-view-btn" type="button" aria-pressed="false">
+                    ▦ GRID VIEW
+                </button>
+
+            </div>
+
+            <!-- 本形式 -->
+            <section id="book-view">
+
+                <div class="book" id="book" aria-label="作品集">
+
+                    <div class="spread" id="spread"></div>
+
+                    <div class="turn-layer" id="turn-layer" aria-hidden="true"></div>
+
+                </div>
+
+                <div class="book-controls">
+
+                    <button id="prev" type="button">
+                        ← PREV
+                    </button>
+
+                    <span id="counter" aria-live="polite"></span>
+
+                    <button id="next" type="button">
+                        NEXT →
+                    </button>
+
+                </div>
+
+                <p class="book-hint">
+                    CLICK TO TURN / ← → KEY
+                </p>
+
+            </section>
+
+            <!-- 作品一覧 -->
+            <section id="grid-view" hidden>
+
+                <div class="gallery-heading">
+
+                    <div>
+                        <small>DIRECTORY / WORKS</small>
+                        <h2>All Works</h2>
+                    </div>
+
+                    <span id="gallery-count" aria-live="polite"></span>
+
+                </div>
+
+                <!-- カテゴリー絞り込み -->
+                <div id="category-filter" class="category-filter"></div>
+
+                <!-- 作品一覧を自動生成 -->
+                <div id="gallery" class="gallery"></div>
+
+                <p class="gallery-hint">
+                    CLICK TO PREVIEW / SELECT A FILE
+                </p>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <div>MIYUU / PORTFOLIO</div>
+            <span id="archive-footer">DESIGN ARCHIVE</span>
+        </footer>
+
+    </div>
+
+    <!-- 作品画像の拡大表示 -->
+    <dialog id="preview">
+
+        <button id="close-preview" type="button" aria-label="閉じる">
+            ×
+        </button>
+
+        <img id="preview-image" alt="">
+
+        <p id="preview-title"></p>
+
+        <p id="preview-meta"></p>
+
+        <p id="preview-description"></p>
+
+    </dialog>
+
+</body>
+
+</html>

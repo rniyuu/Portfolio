@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIYUU | PORTFOLIO</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="frame">
+        <header>
+            <button class="logo" data-open="home" aria-label="ホーム">MK<span>.</span></button>
+            <nav aria-label="メインメニュー">
+                <button data-open="home" class="active">HOME</button>
+                <a href="./works/works.html">WORKS</a>
+                <button data-open="profile">PROFILE</button>
+            </nav>
+            <div class="status">C:/MIYUU/PORTFOLIO/<br>
+                ├── works/<br>
+                ├── memories/<br>
+                ├── favorites/<br>
+                └── future/</div>
+        </header>
+        <main class="desktop" id="desktop">
+            <div class="grid-bg" aria-hidden="true"></div>
+            <div class="hero">
+                <p>WEB / GRAPHIC DESIGN</p>
+                <h1>
+                    <img src="./image/Portfolio.png" alt="PORTFOLIO">
+                </h1>
+            </div>
+            <section class="window home" id="home" aria-labelledby="home-title">
+                <div class="titlebar"><span id="home-title">Portfolio.dat</span><button class="close"
+                        aria-label="閉じる">×</button></div>
+                <div class="content"><small>01 / INTRODUCTION</small>
+                    <h2>Portfolio</h2>
+                    <p>授業課題や自主制作を通して制作した作品を紹介しています。</p><a class="action" href="./works/works.html">VIEW WORKS ↗</a>
+                </div>
+            </section>
+            <!-- 好きな画像① -->
+            <section class="window favorite1" id="favorite1">
+                <div class="titlebar">
+                    <span>IMG_7375.jpg</span>
+                    <button class="close" aria-label="閉じる">×</button>
+                </div>
+
+                <div class="content">
+                    <img src="./image/IMG_7375.jpg" alt="お気に入りの画像">
+                </div>
+            </section>
+
+            <!-- 好きな画像② -->
+            <section class="window favorite2" id="favorite2">
+                <div class="titlebar">
+                    <span>IMG_9052.jpg</span>
+                    <button class="close" aria-label="閉じる">×</button>
+                </div>
+
+                <div class="content">
+                    <img src="./image/IMG_9052.jpg" alt="思い出の写真">
+                </div>
+            </section>
+            <section class="window panel" id="profile" hidden aria-labelledby="profile-title">
+                <div class="titlebar"><span id="profile-title">profile.txt</span><button class="close"
+                        aria-label="閉じる">×</button></div>
+                <div class="content"><small>02 / ABOUT ME</small>
+
+                    <h2>Profile</h2>
+
+                    <img class="profile-photo" src="./image/maedori.png" alt="プロフィール写真">
+
+                    <h3>Name</h3>
+                    <p>小出 心結(こいで みゆう)</p>
+
+                    <h3>Birthday</h3>
+                    <p>2005.10.17(21)</p>
+
+                    <h3>MBTI</h3>
+                    <p>ISTP</p>
+
+                    <h3>Education</h3>
+                    <p>千葉医療秘書＆IT専門学校 Webデザイン科 2年</p>
+
+                    <h3>Skills & Tools</h3>
+                    <p>Illustrator / Photoshop / Figma / HTML・CSS</p>
+
+                    <h3>Qualifications</h3>
+                    <p>色彩検定 3級<br>Webクリエイター能力認定試験 エキスパート</p>
+
+                    <h3>Favorites</h3>
+                    <p>青色・いちご・ねこ・ずっと真夜中でいいのに。</p>
+
+                    <h3>Hobbies</h3>
+                    <p>写真撮影(加工)・ガチャ巡り・ゲーム</p>
+
+                    <h3>Career Goals</h3>
+                    <p>希望職種：Webデザイナー / グラフィックデザイナー</p>
+
+                    <h3>Design Philosophy</h3>
+                    <p>色の組み合わせや文字間、余白、全体のバランスを大切に制作しています。</p>
+
+                </div>
+            </section>
+
+            <!-- CONTACTウィンドウ -->
+            <section class="window contact" id="contact" aria-labelledby="contact-title">
+
+                <div class="titlebar">
+                    <span id="contact-title">contact.mail</span>
+                    <button class="close" aria-label="閉じる">×</button>
+                </div>
+
+                <div class="content">
+
+                    <small>03 / GET IN TOUCH</small>
+
+                    <h2>Contact</h2>
+
+                    <p>
+                        制作物やお仕事に関するお問い合わせは、
+                        以下のメールアドレスまでお願いいたします。
+                    </p>
+
+                    <a class="email" href="mailto:veb01-wi250008@sankogakuen.jp">
+                        veb01-wi250008@sankogakuen.jp
+                    </a>
+
+                    <p class="mail-hint">CLICK TO SEND MAIL ↗</p>
+
+                </div>
+
+            </section>
+
+            <!-- イラストのサブウィンドウ -->
+            <section class="window illust01" id="illust01">
+
+                <div class="titlebar">
+                    <span>Illust01.jpg</span>
+                    <button class="close" aria-label="閉じる">×</button>
+                </div>
+
+                <div class="content">
+                    <img src="./image/Illust01.jpg" alt="イラスト">
+                </div>
+
+            </section>
+        </main>
+        <footer>
+            <div>KOIDE MIYUU / PORTFOLIO<br>© 2026 MIYUU</div><span>STILL IN DEVELOPMENT...<br>NOT A FINAL
+                VERSION.</span>
+        </footer>
+    </div>
+</body>
+
+</html>
