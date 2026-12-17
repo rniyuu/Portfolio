@@ -34,23 +34,40 @@ function keepInside(win) {
 document.querySelectorAll('[data-open]').forEach(button => {
     button.addEventListener('click', () => {
 
+        // ロゴをタップした場合はランダムに再配置
+        if (button.classList.contains('logo')) {
+
+            randomizeWindowPositions();
+
+            windows.forEach(item => {
+                item.style.removeProperty('z-index');
+            });
+
+            topZ = 10;
+        }
         const win = document.getElementById(button.dataset.open);
 
+        win.getAnimations().forEach(animation => animation.cancel());
+        win.classList.remove('closing');
         win.hidden = false;
-
         if (win.id === 'home') {
 
             document.getElementById('favorite1').hidden = false;
             document.getElementById('favorite2').hidden = false;
             document.getElementById('contact').hidden = false;
-            document.getElementById('illust01').hidden = false;
+            document.getElementById('IMG_8787').hidden = false;
 
             windows.forEach(item => {
                 if (!item.hidden) {
+
+                    if (item.classList.contains('closing')) {
+                        item.getAnimations().forEach(animation => animation.cancel());
+                        item.classList.remove('closing');
+                    }
+
                     keepInside(item);
                 }
             });
-
         }
         keepInside(win);
         bringToFront(win);
@@ -66,16 +83,48 @@ document.querySelectorAll('[data-open]').forEach(button => {
 
 windows.forEach(win => {
 
-    // ×ボタンで閉じる
+    // ×ボタンでフェードアウトして閉じる
     win.querySelector('.close').addEventListener('click', () => {
 
-        win.hidden = true;
+        // フェードアウト中の連打を防止
+        if (win.classList.contains('closing')) return;
 
-        document.querySelector(
-            `nav [data-open="${win.id}"]`
-        )?.classList.remove('active');
+        win.classList.add('closing');
+
+        // 出現アニメーションを解除
+        win.classList.remove('appear', 'profile-appear');
+
+        // フェードアウト
+        const animation = win.animate(
+            [
+                { opacity: 1 },
+                { opacity: 0 }
+            ],
+            {
+                duration: window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches ? 0 : 300,
+                easing: 'ease-out',
+                fill: 'forwards'
+            }
+        );
+
+        // アニメーション終了後に非表示
+        animation.onfinish = () => {
+
+            win.hidden = true;
+
+            animation.cancel();
+
+            win.classList.remove('closing');
+
+            document.querySelector(
+                `nav [data-open="${win.id}"]`
+            )?.classList.remove('active');
+
+        };
+
     });
-
     // クリックしたウィンドウを最前面に表示
     win.addEventListener('pointerdown', () => {
         bringToFront(win);
@@ -154,7 +203,7 @@ function playWindowAnimation() {
             'home',
             'contact',
             'favorite1',
-            'illust01',
+            'IMG_8787',
             'favorite2'
         ]
         : [
@@ -162,7 +211,7 @@ function playWindowAnimation() {
             'favorite1',
             'favorite2',
             'contact',
-            'illust01'
+            'IMG_8787'
         ];
     windowOrder.forEach((id, i) => {
 
@@ -188,10 +237,64 @@ function playWindowAnimation() {
 }
 
 
+// ========================================
+// サブウィンドウのランダム配置
+// ========================================
+
+function randomizeWindowPositions() {
+
+    // PC・スマホの判定
+    const isMobile = window.matchMedia(
+        '(max-width: 700px)'
+    ).matches;
+
+    // ランダム配置の範囲
+    const range = isMobile ? 20 : 100;
+
+    windows.forEach(win => {
+
+        // 現在の位置をリセット
+        win.style.removeProperty('left');
+        win.style.removeProperty('right');
+        win.style.removeProperty('top');
+        win.style.removeProperty('bottom');
+
+        // 非表示のウィンドウは一時的に表示
+        const wasHidden = win.hidden;
+        win.hidden = false;
+
+        // CSSで設定された初期位置を取得
+        const baseX = win.offsetLeft;
+        const baseY = win.offsetTop;
+
+        // ランダムな移動距離を生成
+        const randomX = Math.round(
+            (Math.random() * 2 - 1) * range
+        );
+
+        const randomY = Math.round(
+            (Math.random() * 2 - 1) * range
+        );
+
+        // ランダム配置
+        win.style.left = `${baseX + randomX}px`;
+        win.style.top = `${baseY + randomY}px`;
+
+        win.style.right = 'auto';
+        win.style.bottom = 'auto';
+
+        // 画面外へのはみ出しを防止
+        keepInside(win);
+
+        // 元の表示状態に戻す
+        win.hidden = wasHidden;
+
+    });
+}
 // サイトを開いたときに実行
 
+randomizeWindowPositions();
 playWindowAnimation();
-
 
 // HOMEに戻ったときに再実行
 
@@ -218,112 +321,305 @@ window.addEventListener('pageshow', event => {
 });
 
 // ========================================
-// カーソルの星エフェクト
+// Fluid Cursor Effect - 軽量版
 // ========================================
 
-// 星の色
-const starColors = [
-    '#011A49',
-    '#627EB9',
-    '#A6C8FF',
-    '#C7B8ED',
-    '#FFFFFF'
-];
+function initFluidCursor() {
 
-let lastStarTime = 0;
+    const preference = window.matchMedia(
+        '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    );
 
+    if (!preference.matches) return;
 
-// カーソルを動かしたとき
-document.addEventListener('pointermove', event => {
+    const settings = {
+        density: 1.2,
+        spread: 5,
+        life: 450,
+        size: 2,
+        glow: 5,
+        headSize: 2,    //  マウスカーソルの大きさ
+        maxParticles: 600
+    };
 
-    // マウス以外では実行しない
-    if (event.pointerType !== 'mouse') return;
+    const canvas = document.createElement('canvas');
 
-    // アニメーション軽減設定
-    if (
-        window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches
-    ) return;
+    canvas.id = 'fluid-cursor';
+    canvas.setAttribute('aria-hidden', 'true');
 
-    const now = performance.now();
+    const ctx = canvas.getContext('2d');
 
-    // 星が発生する間隔
-    if (now - lastStarTime < 35) return;
+    if (!ctx) return;
 
-    lastStarTime = now;
+    document.body.appendChild(canvas);
 
+    let width;
+    let height;
 
-    // 一度に発生する星の数
-    for (let i = 0; i < 4; i++) {
+    let particles = [];
 
-        createCursorStar(
-            event.clientX,
-            event.clientY
-        );
+    let mouseX = 0;
+    let mouseY = 0;
+
+    let previousX = null;
+    let previousY = null;
+
+    let visible = false;
+
+    // ========================================
+    // 描画解像度を調整
+    // ========================================
+
+    function resize() {
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width;
+        canvas.height = height;
 
     }
 
-});
+    resize();
 
+    window.addEventListener('resize', resize);
 
-// ========================================
-// 星を生成する
-// ========================================
+    // ========================================
+    // 発光テクスチャを事前に生成
+    // ========================================
 
-function createCursorStar(x, y) {
+    const texture = document.createElement('canvas');
 
-    const star = document.createElement('span');
+    texture.width = 64;
+    texture.height = 64;
 
-    star.className = 'cursor-star';
+    const textureCtx = texture.getContext('2d');
 
-    star.setAttribute('aria-hidden', 'true');
+    const gradient = textureCtx.createRadialGradient(
+        32, 32, 0,
+        32, 32, 32
+    );
 
+    gradient.addColorStop(0, '#FFFFFF');
+    gradient.addColorStop(0.1, '#FFFDEB');
+    gradient.addColorStop(0.25, '#FFF8C2');
+    gradient.addColorStop(0.45, '#FFF0A380');
+    gradient.addColorStop(0.7, '#FFE68020');
+    gradient.addColorStop(1, '#FFE68000');
 
-    // 星の大きさをランダムにする
-    const size = Math.random() * 10 + 4;
+    textureCtx.fillStyle = gradient;
+    textureCtx.fillRect(0, 0, 64, 64);
 
-    star.style.width = `${size}px`;
-    star.style.height = `${size}px`;
+    // ========================================
+    // 粒子を生成
+    // ========================================
 
+    function createParticle(x, y, now) {
 
-    // 星の発生位置
-    star.style.left = `${x}px`;
-    star.style.top = `${y}px`;
+        particles.push({
 
+            x: x + (Math.random() - 0.5)
+                * settings.spread,
 
-    // 星の色をランダムに選ぶ
-    const color = starColors[
-        Math.floor(Math.random() * starColors.length)
-    ];
+            y: y + (Math.random() - 0.5)
+                * settings.spread,
 
-    star.style.setProperty('--star-color', color);
+            vx: (Math.random() - 0.5) * 0.5,
 
+            vy: (Math.random() - 0.5) * 0.5,
 
-    // 星が散る方向をランダムにする
-    const moveX = (Math.random() - 0.5) * 120;
-    const moveY = (Math.random() - 0.5) * 120;
+            size: Math.random() * settings.size + 0.5,
 
-    star.style.setProperty('--move-x', `${moveX}px`);
-    star.style.setProperty('--move-y', `${moveY}px`);
+            birth: now,
 
+            life: settings.life
+                * (0.5 + Math.random() * 0.5)
 
-    // 星を画面に追加
-    document.body.appendChild(star);
+        });
 
+    }
 
-    // アニメーション終了後に削除
-    setTimeout(() => {
+    // ========================================
+    // カーソルの位置を取得
+    // ========================================
 
-        star.remove();
+    document.addEventListener('pointermove', event => {
 
-    }, 700);
+        if (
+            event.pointerType !== 'mouse' ||
+            !preference.matches
+        ) return;
+
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+
+        visible = true;
+
+        document.body.classList.add('fluid-enabled');
+
+    }, { passive: true });
+
+    // ========================================
+    // カーソルを非表示
+    // ========================================
+
+    function hideCursor() {
+
+        visible = false;
+
+        previousX = null;
+        previousY = null;
+
+        document.body.classList.remove('fluid-enabled');
+
+    }
+
+    document.documentElement.addEventListener(
+        'pointerleave',
+        hideCursor
+    );
+
+    window.addEventListener('blur', hideCursor);
+
+    preference.addEventListener('change', hideCursor);
+
+    // ========================================
+    // アニメーション
+    // ========================================
+
+    let lastTime = performance.now();
+
+    function animate(now) {
+
+        requestAnimationFrame(animate);
+
+        const delta = Math.min(
+            (now - lastTime) / 16.67,
+            3
+        );
+
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (!preference.matches) {
+
+            particles = [];
+            return;
+
+        }
+
+        // 1フレームにつき1回だけ粒子を生成
+        if (visible) {
+
+            if (previousX === null) {
+
+                previousX = mouseX;
+                previousY = mouseY;
+
+            }
+
+            const dx = mouseX - previousX;
+            const dy = mouseY - previousY;
+
+            const distance = Math.hypot(dx, dy);
+
+            const steps = Math.min(
+                60,
+                Math.ceil(distance * settings.density)
+            );
+
+            for (let i = 0; i < steps; i++) {
+
+                const progress = (i + 1) / steps;
+
+                createParticle(
+                    previousX + dx * progress,
+                    previousY + dy * progress,
+                    now
+                );
+
+            }
+
+            previousX = mouseX;
+            previousY = mouseY;
+
+        }
+
+        if (particles.length > settings.maxParticles) {
+
+            particles.splice(
+                0,
+                particles.length - settings.maxParticles
+            );
+
+        }
+
+        ctx.globalCompositeOperation = 'lighter';
+
+        // 粒子を描画
+        for (let i = particles.length - 1; i >= 0; i--) {
+
+            const particle = particles[i];
+
+            const progress =
+                (now - particle.birth) / particle.life;
+
+            if (progress >= 1) {
+
+                particles[i] = particles[particles.length - 1];
+                particles.pop();
+
+                continue;
+
+            }
+
+            particle.x += particle.vx * delta;
+            particle.y += particle.vy * delta;
+
+            const size =
+                particle.size * settings.glow
+                * (1 - progress * 0.5);
+
+            ctx.globalAlpha =
+                (1 - progress) ** 1.5;
+
+            ctx.drawImage(
+                texture,
+                particle.x - size / 2,
+                particle.y - size / 2,
+                size,
+                size
+            );
+
+        }
+
+        // カーソル先端
+        if (visible) {
+
+            ctx.globalAlpha = 1;
+
+            const size = settings.headSize * 8;
+
+            ctx.drawImage(
+                texture,
+                mouseX - size / 2,
+                mouseY - size / 2,
+                size,
+                size
+            );
+
+        }
+
+        ctx.globalAlpha = 1;
+
+    }
+
+    requestAnimationFrame(animate);
 
 }
 
-// ========================================
-// PROFILEを開いたときのアニメーション
-// ========================================
+initFluidCursor();
 
 document.querySelector('[data-open="profile"]')
     .addEventListener('click', () => {
@@ -341,84 +637,63 @@ document.querySelector('[data-open="profile"]')
     });
 
 // ========================================
-// 背景のキラキラエフェクト
+// 画像の無断保存防止
 // ========================================
 
-const sparkleLayer = document.createElement('div');
+// 画像上での右クリックを禁止
+document.addEventListener('contextmenu', event => {
 
-sparkleLayer.className = 'background-sparkles';
-sparkleLayer.setAttribute('aria-hidden', 'true');
+    if (event.target.closest('img, .art, .gallery-image')) {
+        event.preventDefault();
+    }
 
-document.body.prepend(sparkleLayer);
+});
 
-// 星の色
+// 画像のドラッグ保存を禁止
+document.addEventListener('dragstart', event => {
 
-const backgroundStarColors = [
-    '#FFFFFF',
-    '#FFFFFF',
-    '#A6C8FF',
-    '#C7B8ED',
-    '#829BCB'
-];
+    if (event.target.closest('img')) {
+        event.preventDefault();
+    }
 
+});
 
-// 背景に星を配置
+// ========================================
+// ページトップに戻るボタン
+// ========================================
 
-for (let i = 0; i < 40; i++) {
+const pageTop = document.getElementById('page-top');
 
-    const sparkle = document.createElement('span');
+if (pageTop) {
 
-    sparkle.className = 'background-star';
+    pageTop.hidden = false;
 
+    function updatePageTop() {
 
-    // 星の形
+        // 300pxスクロールしたら表示
+        pageTop.classList.toggle(
+            'show',
+            window.scrollY > 300
+        );
 
-    const shapes = ['✦', '✧', '·', '+'];
+    }
 
-    sparkle.textContent =
-        shapes[Math.floor(Math.random() * shapes.length)];
-
-
-    // 星の位置
-
-    sparkle.style.left = `${Math.random() * 100}%`;
-    sparkle.style.top = `${Math.random() * 100}%`;
-
-
-    // 星の大きさ
-
-    sparkle.style.setProperty(
-        '--sparkle-size',
-        `${Math.random() * 14 + 5}px`
+    window.addEventListener(
+        'scroll',
+        updatePageTop,
+        { passive: true }
     );
 
+    pageTop.addEventListener('click', () => {
 
-    // 星の色
+        window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches ? 'instant' : 'smooth'
+        });
 
-    sparkle.style.setProperty(
-        '--sparkle-color',
-        backgroundStarColors[
-        Math.floor(Math.random() * backgroundStarColors.length)
-        ]
-    );
+    });
 
-
-    // 光る速度
-
-    sparkle.style.setProperty(
-        '--sparkle-duration',
-        `${Math.random() * 4 + 2}s`
-    );
-
-
-    // 光るタイミング
-
-    sparkle.style.setProperty(
-        '--sparkle-delay',
-        `${Math.random() * -6}s`
-    );
-
-
-    sparkleLayer.appendChild(sparkle);
-
+    updatePageTop();
 }

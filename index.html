@@ -4,15 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MIYUU | PORTFOLIO</title>
+    <title>PORTFOLIO</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="space.js"></script>
+    <link rel="icon" type="image/png" href="./image/favicon.png?v=2">
 </head>
 
 <body>
+    <div class="grid-bg" aria-hidden="true"></div>
+
     <div class="frame">
         <header>
-            <button class="logo" data-open="home" aria-label="ホーム">MK<span>.</span></button>
+            <button class="logo" data-open="home" aria-label="ホーム">
+                <img src="./image/favicon.png" alt="ロゴ">
+            </button>
             <nav aria-label="メインメニュー">
                 <button data-open="home" class="active">HOME</button>
                 <a href="./works/works.html">WORKS</a>
@@ -25,7 +31,6 @@
                 └── future/</div>
         </header>
         <main class="desktop" id="desktop">
-            <div class="grid-bg" aria-hidden="true"></div>
             <div class="hero">
                 <p>WEB / GRAPHIC DESIGN</p>
                 <h1>
@@ -70,7 +75,7 @@
 
                     <h2>Profile</h2>
 
-                    <img class="profile-photo" src="./image/maedori.png" alt="プロフィール写真">
+                    <img class="profile-photo" src="./image/zidori.png" alt="プロフィール写真">
 
                     <h3>Name</h3>
                     <p>小出 心結(こいで みゆう)</p>
@@ -82,7 +87,7 @@
                     <p>ISTP</p>
 
                     <h3>Education</h3>
-                    <p>千葉医療秘書＆IT専門学校 Webデザイン科 2年</p>
+                    <p>千葉医療秘書＆IT専門学校 WEBデザイン・IT科 2年</p>
 
                     <h3>Skills & Tools</h3>
                     <p>Illustrator / Photoshop / Figma / HTML・CSS</p>
@@ -91,16 +96,16 @@
                     <p>色彩検定 3級<br>Webクリエイター能力認定試験 エキスパート</p>
 
                     <h3>Favorites</h3>
-                    <p>青色・いちご・ねこ・ずっと真夜中でいいのに。</p>
+                    <p>青色 / いちご / ねこ / 推し活</p>
 
                     <h3>Hobbies</h3>
-                    <p>写真撮影(加工)・ガチャ巡り・ゲーム</p>
+                    <p>写真撮影(加工) / ガチャ巡り / ゲーム</p>
 
                     <h3>Career Goals</h3>
-                    <p>希望職種：Webデザイナー / グラフィックデザイナー</p>
+                    <p>Webデザイナー / グラフィックデザイナー</p>
 
                     <h3>Design Philosophy</h3>
-                    <p>色の組み合わせや文字間、余白、全体のバランスを大切に制作しています。</p>
+                    <p>近接・整列・反復・対比を意識しています。細部までこだわることが好きで、さまざまな人からフィードバックをもらい、納得のいくデザインになるまで試行錯誤を重ねて制作しています。</p>
 
                 </div>
             </section>
@@ -135,24 +140,81 @@
             </section>
 
             <!-- イラストのサブウィンドウ -->
-            <section class="window illust01" id="illust01">
+            <section class="window IMG_8787" id="IMG_8787">
 
                 <div class="titlebar">
-                    <span>Illust01.jpg</span>
+                    <span>IMG_8787.jpg</span>
                     <button class="close" aria-label="閉じる">×</button>
                 </div>
 
                 <div class="content">
-                    <img src="./image/Illust01.jpg" alt="イラスト">
+                    <img src="./image/IMG_8787.jpg" alt="イラスト">
                 </div>
 
             </section>
         </main>
+
+        <!-- スクロール誘導 -->
+        <a href="#updates" class="scroll-guide">
+            SCROLL TO EXPLORE
+            <span>↓</span>
+        </a>
+
+        <!-- 更新履歴・お知らせ -->
+        <section class="update-section" id="updates">
+
+            <div class="update-heading">
+                <small>04 / SYSTEM LOG</small>
+                <h2>UPDATE LOG.</h2>
+                <p>サイトの更新履歴・お知らせ</p>
+            </div>
+
+            <div class="update-panel">
+
+                <div class="update-titlebar">
+                    <span>updates.txt</span>
+                </div>
+
+                <ul class="update-list">
+
+                    <li>
+                        <time datetime="2026-12-14">2026.12.14</time>
+                        <span class="update-tag">UPDATE</span>
+                        <p>パフォーマンスの改善を行いました。</p>
+                    </li>
+
+                    <li>
+                        <time datetime="2026-12-01">2026.12.01</time>
+                        <span class="update-tag">NEW</span>
+                        <p>スマートフォンの傾きに連動して星が動く機能を実装しました。</p>
+                    </li>
+
+                    <li>
+                        <time datetime="2026-09-30">2026.09.30</time>
+                        <span class="update-tag">NEW</span>
+                        <p>作品の閲覧方法をBOOK VIEWとGRID VIEWから選択できる機能を追加しました。</p>
+                    </li>
+
+                </ul>
+                <div class="update-end">
+                    RECENT LOGS / 03
+                </div>
+
+            </div>
+
+        </section>
+
         <footer>
-            <div>KOIDE MIYUU / PORTFOLIO<br>© 2026 MIYUU</div><span>STILL IN DEVELOPMENT...<br>NOT A FINAL
+            <div>© 2026 MIYUU PORTFOLIO</div><span>STILL IN DEVELOPMENT...<br>NOT A FINAL
                 VERSION.</span>
         </footer>
     </div>
+    <!-- ページトップに戻るボタン -->
+    <button id="page-top" class="page-top" aria-label="ページの先頭に戻る" hidden>
+
+        <img src="./image/pagetop.png" alt="">
+
+    </button>
 </body>
 
 </html>

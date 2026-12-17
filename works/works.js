@@ -743,17 +743,17 @@ function renderGallery() {
 
 renderGallery();
 
-// ========================================
-// カーソルの星エフェクト
-// ========================================
-
 // 星の色
 const starColors = [
-    '#011A49',
-    '#627EB9',
+    '#FFFFFF',
     '#A6C8FF',
+    '#7DDFFF',
     '#C7B8ED',
-    '#FFFFFF'
+    '#FF5252',
+    '#FF8FA3',
+    '#FFB6E6',
+    '#FFD580',
+    '#A5FFE0'
 ];
 
 let lastStarTime = 0;
@@ -792,10 +792,6 @@ document.addEventListener('pointermove', event => {
 
 });
 
-
-// ========================================
-// 星を生成する
-// ========================================
 
 function createCursorStar(x, y) {
 
@@ -846,3 +842,25 @@ function createCursorStar(x, y) {
     }, 700);
 
 }
+
+// ========================================
+// 画像の無断保存防止
+// ========================================
+
+// 画像上での右クリックを禁止
+document.addEventListener('contextmenu', event => {
+
+    if (event.target.closest('img, .art, .gallery-image')) {
+        event.preventDefault();
+    }
+
+});
+
+// 画像のドラッグ保存を禁止
+document.addEventListener('dragstart', event => {
+
+    if (event.target.closest('img')) {
+        event.preventDefault();
+    }
+
+});
